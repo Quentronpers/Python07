@@ -6,12 +6,20 @@
 #  By: qdecross <qdecross@student.42.fr>         +#+  +:+       +#+         #
 #                                              +#+#+#+#+#+   +#+            #
 #  Created: 2026/02/09 15:26:38 by qdecross        #+#    #+#               #
-#  Updated: 2026/02/10 11:03:21 by qdecross        ###   ########.fr        #
+#  Updated: 2026/02/10 11:53:20 by qdecross        ###   ########.fr        #
 #                                                                           #
 # ************************************************************************* #
 
 from abc import ABC, abstractmethod
 from typing import Dict
+from enum import Enum
+
+
+class Rarity(Enum):
+    COMMON = "Common"
+    RARE = "Rare"
+    EPIC = "Epic"
+    LEGENDARY = "Legendary"
 
 
 class Card(ABC):
@@ -28,6 +36,10 @@ class Card(ABC):
         """
         self.name = name
         self.cost = cost
+        valid_rarities = [r.value for r in Rarity]
+        if rarity not in valid_rarities:
+            raise ValueError(f"Invalid rarity '{rarity}'. "
+                             f"Must be one of {valid_rarities}")
         self.rarity = rarity
 
     @abstractmethod

@@ -6,7 +6,7 @@
 #  By: qdecross <qdecross@student.42.fr>         +#+  +:+       +#+         #
 #                                              +#+#+#+#+#+   +#+            #
 #  Created: 2026/02/09 15:27:06 by qdecross        #+#    #+#               #
-#  Updated: 2026/02/10 11:33:28 by qdecross        ###   ########.fr        #
+#  Updated: 2026/02/10 11:44:14 by qdecross        ###   ########.fr        #
 #                                                                           #
 # ************************************************************************* #
 
@@ -29,6 +29,8 @@ class SpellCard(Card):
             effect_type (str): Type of effect the spell has
                                 (e.g., "Damage", "Heal", "Buff")
         """
+        super().__init__(name, cost, rarity)
+        self.effect_type = effect_type
 
     def play(self, game_state: Dict) -> Dict:
         """Play the spell card and update the game state.

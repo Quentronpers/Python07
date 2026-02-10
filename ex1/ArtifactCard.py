@@ -6,7 +6,7 @@
 #  By: qdecross <qdecross@student.42.fr>         +#+  +:+       +#+         #
 #                                              +#+#+#+#+#+   +#+            #
 #  Created: 2026/02/09 15:27:18 by qdecross        #+#    #+#               #
-#  Updated: 2026/02/10 11:33:37 by qdecross        ###   ########.fr        #
+#  Updated: 2026/02/10 11:44:55 by qdecross        ###   ########.fr        #
 #                                                                           #
 # ************************************************************************* #
 
@@ -30,6 +30,9 @@ class ArtifactCard(Card):
             durability (int): Durability value of the artifact
             effect (str): Description of the artifact's effect
         """
+        super().__init__(name, cost, rarity)
+        self.durability = durability
+        self.effect = effect
 
     def play(self, game_state: Dict) -> Dict:
         """Play the artifact card and update the game state.
