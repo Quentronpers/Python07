@@ -6,7 +6,7 @@
 #  By: qdecross <qdecross@student.42.fr>         +#+  +:+       +#+         #
 #                                              +#+#+#+#+#+   +#+            #
 #  Created: 2026/02/09 15:26:10 by qdecross        #+#    #+#               #
-#  Updated: 2026/02/10 10:57:59 by qdecross        ###   ########.fr        #
+#  Updated: 2026/02/10 11:19:38 by qdecross        ###   ########.fr        #
 #                                                                           #
 # ************************************************************************* #
 
@@ -14,7 +14,7 @@ from ex0.CreatureCard import CreatureCard
 
 
 def main():
-    print("=== DataDeck Card Foundation ===")
+    print("\n=== DataDeck Card Foundation ===\n")
     print("Testing Abstract Base Class Design:")
 
     try:
