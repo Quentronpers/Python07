@@ -6,6 +6,8 @@
 #  By: qdecross <qdecross@student.42.fr>         +#+  +:+       +#+         #
 #                                              +#+#+#+#+#+   +#+            #
 #  Created: 2026/02/09 15:24:22 by qdecross        #+#    #+#               #
-#  Updated: 2026/02/09 15:24:23 by qdecross        ###   ########.fr        #
+#  Updated: 2026/02/10 10:48:58 by qdecross        ###   ########.fr        #
 #                                                                           #
 # ************************************************************************* #
+
+# package initialization for ex0 - DataDeck Card Foundation
