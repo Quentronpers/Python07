@@ -6,12 +6,20 @@
 #  By: qdecross <qdecross@student.42.fr>         +#+  +:+       +#+         #
 #                                              +#+#+#+#+#+   +#+            #
 #  Created: 2026/02/09 15:27:06 by qdecross        #+#    #+#               #
-#  Updated: 2026/02/10 11:44:14 by qdecross        ###   ########.fr        #
+#  Updated: 2026/02/10 12:00:50 by qdecross        ###   ########.fr        #
 #                                                                           #
 # ************************************************************************* #
 
 from ex0.Card import Card
 from typing import List, Dict
+from enum import Enum
+
+
+class EffectType(Enum):
+    DAMAGE = "damage"
+    HEAL = "heal"
+    BUFF = "buff"
+    DEBUF = "debufF"
 
 
 class SpellCard(Card):
@@ -30,6 +38,10 @@ class SpellCard(Card):
                                 (e.g., "Damage", "Heal", "Buff")
         """
         super().__init__(name, cost, rarity)
+        valid_effecttype = [r.value for r in EffectType]
+        if rarity not in valid_effecttype:
+            raise ValueError(f"Invalid rarity '{rarity}'. "
+                             f"Must be one of {valid_effecttype}")
         self.effect_type = effect_type
 
     def play(self, game_state: Dict) -> Dict:
