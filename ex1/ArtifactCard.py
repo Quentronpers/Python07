@@ -6,7 +6,7 @@
 #  By: qdecross <qdecross@student.42.fr>         +#+  +:+       +#+         #
 #                                              +#+#+#+#+#+   +#+            #
 #  Created: 2026/02/09 15:27:18 by qdecross        #+#    #+#               #
-#  Updated: 2026/02/10 11:44:55 by qdecross        ###   ########.fr        #
+#  Updated: 2026/02/11 10:00:43 by qdecross        ###   ########.fr        #
 #                                                                           #
 # ************************************************************************* #
 
@@ -20,7 +20,7 @@ class ArtifactCard(Card):
     for artifact cards.
     """
     def __init__(self, name: str, cost: int, rarity: str, durability: int,
-                 effect: str):
+                 effect: str) -> None:
         """Initialize an ArtifactCard instance.
 
         Args:
@@ -43,6 +43,11 @@ class ArtifactCard(Card):
         Returns:
             Dict: Updated state of the game after playing the card
         """
+        return {
+            "card_played": self.name,
+            "mana_used": self.cost,
+            "effect": self.effect
+        }
 
     def activate_ability(self) -> Dict:
         """Activate the artifact's ability and update the game state.
@@ -50,3 +55,8 @@ class ArtifactCard(Card):
         Returns:
             Dict: Updated state of the game after activating the ability
         """
+        return {
+            "artifact": self.name,
+            "effect": self.effect,
+            "durability_loss": 1
+        }

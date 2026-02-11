@@ -6,7 +6,7 @@
 #  By: qdecross <qdecross@student.42.fr>         +#+  +:+       +#+         #
 #                                              +#+#+#+#+#+   +#+            #
 #  Created: 2026/02/09 15:27:06 by qdecross        #+#    #+#               #
-#  Updated: 2026/02/10 12:00:50 by qdecross        ###   ########.fr        #
+#  Updated: 2026/02/11 09:32:00 by qdecross        ###   ########.fr        #
 #                                                                           #
 # ************************************************************************* #
 
@@ -19,7 +19,7 @@ class EffectType(Enum):
     DAMAGE = "damage"
     HEAL = "heal"
     BUFF = "buff"
-    DEBUF = "debufF"
+    DEBUF = "debuff"
 
 
 class SpellCard(Card):
@@ -39,8 +39,8 @@ class SpellCard(Card):
         """
         super().__init__(name, cost, rarity)
         valid_effecttype = [r.value for r in EffectType]
-        if rarity not in valid_effecttype:
-            raise ValueError(f"Invalid rarity '{rarity}'. "
+        if effect_type not in valid_effecttype:
+            raise ValueError(f"Invalid effect type '{effect_type}'. "
                              f"Must be one of {valid_effecttype}")
         self.effect_type = effect_type
 
@@ -53,6 +53,19 @@ class SpellCard(Card):
         Returns:
             Dict: Updated state of the game after playing the card
         """
+        return_str = ""
+        if self.effect_type == "damage":
+            return_str = f"Deal {self.cost} damage to target"
+        elif self.effect_type == "heal":
+            return_str = f"Heal {self.cost} health points to target"
+        else:
+            return_str = f"Apply {self.effect_type} effect to target"
+
+        return {
+            "card_played": self.name,
+            "mana_used": self.cost,
+            "effect": return_str
+        }
 
     def resolve_effect(self, targets: List) -> Dict:
         """Resolve the spell's effect on the given targets and
@@ -64,3 +77,9 @@ class SpellCard(Card):
         Returns:
             Dict: Updated state of the game after resolving the effect
         """
+        target_names = [str(target) for target in targets]
+        return {
+            "spell": self.name,
+            "targets": target_names,
+            "effect_type": self.effect_type
+        }
