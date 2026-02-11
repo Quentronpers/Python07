@@ -32,7 +32,7 @@ class CardGenerator:
             # --- IMPERIUM ---
             {"name": "Roboute Guilliman", "cost": 9, "rarity": "Legendary", "attack": 10, "health": 10},
             {"name": "Imperial Guardsman", "cost": 1, "rarity": "Common", "attack": 1, "health": 1},
-            {"name": "Space Marine Intercessor", "cost": 4, "rarity": "Uncommon", "attack": 4, "health": 4},
+            {"name": "Space Marine Intercessor", "cost": 4, "rarity": "Rare", "attack": 4, "health": 4},
             {"name": "Terminator Captain", "cost": 6, "rarity": "Rare", "attack": 5, "health": 7},
             {"name": "Sister of Battle", "cost": 3, "rarity": "Common", "attack": 3, "health": 3},
             {"name": "Custodian Guard", "cost": 7, "rarity": "Rare", "attack": 6, "health": 6},
@@ -42,16 +42,16 @@ class CardGenerator:
             {"name": "Leman Russ Tank", "cost": 7, "rarity": "Rare", "attack": 6, "health": 8},
             {"name": "Dreadnought", "cost": 6, "rarity": "Rare", "attack": 6, "health": 7},
             {"name": "Imperial Knight", "cost": 10, "rarity": "Legendary", "attack": 12, "health": 12},
-            {"name": "Commissar", "cost": 3, "rarity": "Uncommon", "attack": 3, "health": 3},
+            {"name": "Commissar", "cost": 3, "rarity": "Rare", "attack": 3, "health": 3},
             {"name": "Saint Celestine", "cost": 8, "rarity": "Legendary", "attack": 7, "health": 7},
             
             # --- CHAOS ---
             {"name": "Abaddon the Despoiler", "cost": 9, "rarity": "Legendary", "attack": 10, "health": 9},
             {"name": "Mortarion", "cost": 10, "rarity": "Legendary", "attack": 9, "health": 12},
             {"name": "Magnus the Red", "cost": 10, "rarity": "Legendary", "attack": 12, "health": 8},
-            {"name": "Khorne Berzerker", "cost": 4, "rarity": "Uncommon", "attack": 6, "health": 3},
-            {"name": "Plague Marine", "cost": 4, "rarity": "Uncommon", "attack": 3, "health": 6},
-            {"name": "Rubric Marine", "cost": 4, "rarity": "Uncommon", "attack": 4, "health": 4},
+            {"name": "Khorne Berzerker", "cost": 4, "rarity": "Rare", "attack": 6, "health": 3},
+            {"name": "Plague Marine", "cost": 4, "rarity": "Rare", "attack": 3, "health": 6},
+            {"name": "Rubric Marine", "cost": 4, "rarity": "Rare", "attack": 4, "health": 4},
             {"name": "Bloodletter", "cost": 3, "rarity": "Common", "attack": 5, "health": 2},
             {"name": "Daemonette", "cost": 3, "rarity": "Common", "attack": 4, "health": 2},
             {"name": "Chaos Cultist", "cost": 1, "rarity": "Common", "attack": 1, "health": 1},
@@ -61,21 +61,21 @@ class CardGenerator:
             {"name": "Ghazghkull Thraka", "cost": 9, "rarity": "Legendary", "attack": 9, "health": 9},
             {"name": "Ork Boy", "cost": 2, "rarity": "Common", "attack": 3, "health": 2},
             {"name": "Gretchin", "cost": 0, "rarity": "Common", "attack": 1, "health": 1},
-            {"name": "Nob", "cost": 5, "rarity": "Uncommon", "attack": 5, "health": 4},
+            {"name": "Nob", "cost": 5, "rarity": "Rare", "attack": 5, "health": 4},
             
             {"name": "The Swarmlord", "cost": 9, "rarity": "Legendary", "attack": 9, "health": 9},
-            {"name": "Genestealer", "cost": 3, "rarity": "Uncommon", "attack": 5, "health": 3},
+            {"name": "Genestealer", "cost": 3, "rarity": "Rare", "attack": 5, "health": 3},
             {"name": "Carnifex", "cost": 7, "rarity": "Rare", "attack": 8, "health": 8},
             {"name": "Termagant", "cost": 1, "rarity": "Common", "attack": 2, "health": 1},
             
             {"name": "Silent King", "cost": 10, "rarity": "Legendary", "attack": 8, "health": 10},
             {"name": "Necron Warrior", "cost": 3, "rarity": "Common", "attack": 3, "health": 3},
             {"name": "Lychguard", "cost": 5, "rarity": "Rare", "attack": 5, "health": 6},
-            {"name": "Canoptek Wraith", "cost": 4, "rarity": "Uncommon", "attack": 4, "health": 4},
+            {"name": "Canoptek Wraith", "cost": 4, "rarity": "Rare", "attack": 4, "health": 4},
             
             {"name": "Eldar Farseer", "cost": 5, "rarity": "Rare", "attack": 3, "health": 5},
             {"name": "Avatar of Khaine", "cost": 9, "rarity": "Legendary", "attack": 10, "health": 8},
-            {"name": "Howling Banshee", "cost": 3, "rarity": "Uncommon", "attack": 4, "health": 2},
+            {"name": "Howling Banshee", "cost": 3, "rarity": "Rare", "attack": 4, "health": 2},
             {"name": "Wraithguard", "cost": 6, "rarity": "Rare", "attack": 5, "health": 7},
             
             {"name": "Commander Farsight", "cost": 7, "rarity": "Legendary", "attack": 7, "health": 6},
@@ -93,41 +93,41 @@ class CardGenerator:
             {"name": "Psychic Scream", "cost": 4, "rarity": "Rare", "effect_type": "damage"},
             {"name": "Doombolt", "cost": 5, "rarity": "Rare", "effect_type": "damage"},
             {"name": "Executioner", "cost": 6, "rarity": "Rare", "effect_type": "damage"},
-            {"name": "Infernal Gaze", "cost": 3, "rarity": "Uncommon", "effect_type": "damage"},
-            {"name": "Melta Bomb", "cost": 4, "rarity": "Uncommon", "effect_type": "damage"},
-            {"name": "Plasma Blast", "cost": 3, "rarity": "Uncommon", "effect_type": "damage"},
+            {"name": "Infernal Gaze", "cost": 3, "rarity": "Rare", "effect_type": "damage"},
+            {"name": "Melta Bomb", "cost": 4, "rarity": "Rare", "effect_type": "damage"},
+            {"name": "Plasma Blast", "cost": 3, "rarity": "Rare", "effect_type": "damage"},
             
             # --- BUFFS ---
             {"name": "For the Emperor!", "cost": 1, "rarity": "Common", "effect_type": "buff"},
             {"name": "Waaagh!", "cost": 6, "rarity": "Legendary", "effect_type": "buff"},
             {"name": "Warptime", "cost": 4, "rarity": "Rare", "effect_type": "buff"},
             {"name": "Guide", "cost": 2, "rarity": "Common", "effect_type": "buff"},
-            {"name": "Hammerhand", "cost": 3, "rarity": "Uncommon", "effect_type": "buff"},
-            {"name": "Canticles of the Omnissiah", "cost": 2, "rarity": "Uncommon", "effect_type": "buff"},
-            {"name": "Synaptic Link", "cost": 3, "rarity": "Uncommon", "effect_type": "buff"},
+            {"name": "Hammerhand", "cost": 3, "rarity": "Rare", "effect_type": "buff"},
+            {"name": "Canticles of the Omnissiah", "cost": 2, "rarity": "Rare", "effect_type": "buff"},
+            {"name": "Synaptic Link", "cost": 3, "rarity": "Rare", "effect_type": "buff"},
             {"name": "Da Jump", "cost": 4, "rarity": "Rare", "effect_type": "buff"},
             {"name": "Litany of Hate", "cost": 2, "rarity": "Common", "effect_type": "buff"},
             {"name": "Combat Stimms", "cost": 1, "rarity": "Common", "effect_type": "buff"},
 
             # --- HEALING / REPAIR ---
-            {"name": "Narthecium Heal", "cost": 3, "rarity": "Uncommon", "effect_type": "heal"},
-            {"name": "Repair Protocol", "cost": 2, "rarity": "Uncommon", "effect_type": "heal"},
+            {"name": "Narthecium Heal", "cost": 3, "rarity": "Rare", "effect_type": "heal"},
+            {"name": "Repair Protocol", "cost": 2, "rarity": "Rare", "effect_type": "heal"},
             {"name": "The Flesh is Weak", "cost": 4, "rarity": "Rare", "effect_type": "heal"},
             {"name": "Reanimation Protocols", "cost": 5, "rarity": "Legendary", "effect_type": "heal"},
-            {"name": "Catalyst", "cost": 3, "rarity": "Uncommon", "effect_type": "heal"},
+            {"name": "Catalyst", "cost": 3, "rarity": "Rare", "effect_type": "heal"},
             {"name": "Grandfather's Blessing", "cost": 4, "rarity": "Rare", "effect_type": "heal"},
             {"name": "Field Medic", "cost": 2, "rarity": "Common", "effect_type": "heal"},
 
             # --- DEBUFFS / CONTROL ---
             {"name": "Null Zone", "cost": 5, "rarity": "Rare", "effect_type": "debuff"},
             {"name": "Doom", "cost": 4, "rarity": "Rare", "effect_type": "debuff"},
-            {"name": "Jinx", "cost": 3, "rarity": "Uncommon", "effect_type": "debuff"},
+            {"name": "Jinx", "cost": 3, "rarity": "Rare", "effect_type": "debuff"},
             {"name": "The Horror", "cost": 2, "rarity": "Common", "effect_type": "debuff"},
             {"name": "Mind War", "cost": 4, "rarity": "Rare", "effect_type": "debuff"},
-            {"name": "Paroxysm", "cost": 3, "rarity": "Uncommon", "effect_type": "debuff"},
-            {"name": "Tanglefoot Grenade", "cost": 2, "rarity": "Uncommon", "effect_type": "debuff"},
+            {"name": "Paroxysm", "cost": 3, "rarity": "Rare", "effect_type": "debuff"},
+            {"name": "Tanglefoot Grenade", "cost": 2, "rarity": "Rare", "effect_type": "debuff"},
             {"name": "Suppressing Fire", "cost": 1, "rarity": "Common", "effect_type": "debuff"},
-            {"name": "Psychic Scourge", "cost": 3, "rarity": "Uncommon", "effect_type": "damage"},
+            {"name": "Psychic Scourge", "cost": 3, "rarity": "Rare", "effect_type": "damage"},
             {"name": "Vortex of Doom", "cost": 8, "rarity": "Legendary", "effect_type": "damage"},
         ]
         
@@ -141,7 +141,7 @@ class CardGenerator:
             {"name": "Staff of Tomorrow", "cost": 7, "rarity": "Legendary", "durability": 4, "effect": "Permanent: Look at the top 3 cards of your deck"},
             {"name": "Talisman of Arthas Moloch", "cost": 6, "rarity": "Legendary", "durability": 3, "effect": "Permanent: Immune to Spells"},
             
-            # --- RARE WARGEAR ---
+            # --- Rare WARGEAR ---
             {"name": "Thunder Hammer", "cost": 4, "rarity": "Rare", "durability": 3, "effect": "Permanent: +4 attack to equipped creature"},
             {"name": "Rosarius", "cost": 5, "rarity": "Rare", "durability": 1, "effect": "Permanent: Give a creature Divine Shield"},
             {"name": "Iron Halo", "cost": 4, "rarity": "Rare", "durability": 2, "effect": "Permanent: +2 Health and Divine Shield"},
@@ -152,16 +152,16 @@ class CardGenerator:
             {"name": "Banshee Mask", "cost": 3, "rarity": "Rare", "durability": 2, "effect": "Permanent: Enemies cannot trigger traps"},
             {"name": "Ghosthelm", "cost": 4, "rarity": "Rare", "durability": 4, "effect": "Permanent: Prevent the first spell damage each turn"},
             
-            # --- UNCOMMON GEAR ---
-            {"name": "Storm Shield", "cost": 3, "rarity": "Uncommon", "durability": 5, "effect": "Permanent: +3 health to equipped creature"},
-            {"name": "Teleport Homer", "cost": 1, "rarity": "Uncommon", "durability": 1, "effect": "Permanent: Summon a Terminator next turn"},
-            {"name": "Power Sword", "cost": 3, "rarity": "Uncommon", "durability": 3, "effect": "Permanent: +3 Attack"},
-            {"name": "Chainsword", "cost": 2, "rarity": "Uncommon", "durability": 4, "effect": "Permanent: +2 Attack"},
-            {"name": "Cameleoline Cloak", "cost": 2, "rarity": "Uncommon", "durability": 3, "effect": "Permanent: Creature has Stealth"},
-            {"name": "Servo-Arm", "cost": 3, "rarity": "Uncommon", "durability": 3, "effect": "Permanent: Repair 2 health to Mech at end of turn"},
-            {"name": "Kustom Force Field", "cost": 3, "rarity": "Uncommon", "durability": 2, "effect": "Permanent: Adjacent units take -1 damage"},
-            {"name": "Synapse Node", "cost": 3, "rarity": "Uncommon", "durability": 4, "effect": "Permanent: Units do not flee"},
-            {"name": "Markerlight", "cost": 2, "rarity": "Uncommon", "durability": 3, "effect": "Permanent: +1 Accuracy to ranged attacks"},
+            # --- Rare GEAR ---
+            {"name": "Storm Shield", "cost": 3, "rarity": "Rare", "durability": 5, "effect": "Permanent: +3 health to equipped creature"},
+            {"name": "Teleport Homer", "cost": 1, "rarity": "Rare", "durability": 1, "effect": "Permanent: Summon a Terminator next turn"},
+            {"name": "Power Sword", "cost": 3, "rarity": "Rare", "durability": 3, "effect": "Permanent: +3 Attack"},
+            {"name": "Chainsword", "cost": 2, "rarity": "Rare", "durability": 4, "effect": "Permanent: +2 Attack"},
+            {"name": "Cameleoline Cloak", "cost": 2, "rarity": "Rare", "durability": 3, "effect": "Permanent: Creature has Stealth"},
+            {"name": "Servo-Arm", "cost": 3, "rarity": "Rare", "durability": 3, "effect": "Permanent: Repair 2 health to Mech at end of turn"},
+            {"name": "Kustom Force Field", "cost": 3, "rarity": "Rare", "durability": 2, "effect": "Permanent: Adjacent units take -1 damage"},
+            {"name": "Synapse Node", "cost": 3, "rarity": "Rare", "durability": 4, "effect": "Permanent: Units do not flee"},
+            {"name": "Markerlight", "cost": 2, "rarity": "Rare", "durability": 3, "effect": "Permanent: +1 Accuracy to ranged attacks"},
             
             # --- COMMON GEAR ---
             {"name": "Auspex Scan", "cost": 2, "rarity": "Common", "durability": 2, "effect": "Permanent: Reveal enemy stealth units"},
@@ -278,7 +278,7 @@ class CardGenerator:
         Get all cards of a specific rarity.
         
         Args:
-            rarity: The rarity to filter by ("Common", "Uncommon", "Rare", "Legendary")
+            rarity: The rarity to filter by ("Common", "Rare", "Rare", "Legendary")
             
         Returns:
             Dictionary with card types as keys and lists of matching cards as values
