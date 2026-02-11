@@ -6,7 +6,7 @@
 #  By: qdecross <qdecross@student.42.fr>         +#+  +:+       +#+         #
 #                                              +#+#+#+#+#+   +#+            #
 #  Created: 2026/02/09 15:27:26 by qdecross        #+#    #+#               #
-#  Updated: 2026/02/11 10:00:18 by qdecross        ###   ########.fr        #
+#  Updated: 2026/02/11 10:09:20 by qdecross        ###   ########.fr        #
 #                                                                           #
 # ************************************************************************* #
 
@@ -14,7 +14,7 @@ from ex0.Card import Card
 from ex1.SpellCard import SpellCard
 from ex1.ArtifactCard import ArtifactCard
 from ex0.CreatureCard import CreatureCard
-from typing import Dict
+from typing import Dict, List
 import random
 
 
@@ -23,7 +23,7 @@ class Deck():
     Manages card storage, shuffling, drawing, and deck statistics.
     """
     def __init__(self) -> None:
-        self.cards = []
+        self.cards: List[Card] = []
 
     def add_card(self, card: Card) -> None:
         """Add a card to the deck.
@@ -79,7 +79,7 @@ class Deck():
                 'avg_cost': int
             }
         """
-        stats = {
+        stats: Dict[str, int | float] = {
             'total_cards': len(self.cards),
             'creatures': 0,
             'spells': 0,
