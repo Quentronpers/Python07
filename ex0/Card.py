@@ -6,7 +6,7 @@
 #  By: qdecross <qdecross@student.42.fr>         +#+  +:+       +#+         #
 #                                              +#+#+#+#+#+   +#+            #
 #  Created: 2026/02/09 15:26:38 by qdecross        #+#    #+#               #
-#  Updated: 2026/02/10 11:53:20 by qdecross        ###   ########.fr        #
+#  Updated: 2026/02/11 15:41:26 by qdecross        ###   ########.fr        #
 #                                                                           #
 # ************************************************************************* #
 
@@ -17,7 +17,7 @@ from enum import Enum
 
 class Rarity(Enum):
     COMMON = "Common"
-    RARE = "Rare"
+    Rare = "Rare"
     EPIC = "Epic"
     LEGENDARY = "Legendary"
 

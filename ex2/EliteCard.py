@@ -6,7 +6,7 @@
 #  By: qdecross <qdecross@student.42.fr>         +#+  +:+       +#+         #
 #                                              +#+#+#+#+#+   +#+            #
 #  Created: 2026/02/09 15:28:15 by qdecross        #+#    #+#               #
-#  Updated: 2026/02/11 11:13:49 by qdecross        ###   ########.fr        #
+#  Updated: 2026/02/11 11:45:53 by qdecross        ###   ########.fr        #
 #                                                                           #
 # ************************************************************************* #
 
@@ -100,8 +100,7 @@ class EliteCard (Card, Combatable, Magical):
     def get_combat_stats(self) -> Dict:
         """Get the current combat statistics of the elite card.
         Returns:
-            Dict: Current combat statistics including attack, health
-            and defense
+            Dict: Current combat statistics including attack and health
         """
         return {
             "attack": self.attack_power,
