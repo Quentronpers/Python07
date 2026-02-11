@@ -6,7 +6,7 @@
 #  By: qdecross <qdecross@student.42.fr>         +#+  +:+       +#+         #
 #                                              +#+#+#+#+#+   +#+            #
 #  Created: 2026/02/09 15:26:10 by qdecross        #+#    #+#               #
-#  Updated: 2026/02/11 16:08:58 by qdecross        ###   ########.fr        #
+#  Updated: 2026/02/11 17:20:06 by qdecross        ###   ########.fr        #
 #                                                                           #
 # ************************************************************************* #
 
@@ -49,8 +49,8 @@ def main():
     except Exception as e:
         print(f"An error occurred during simulation: {e}")
 
-    print("\nAbstract Factory + Strategy Pattern:\
-          Maximum flexibility achieved!")
+    print("\nAbstract Factory + Strategy Pattern:"
+          " Maximum flexibility achieved!")
 
 
 if __name__ == "__main__":
