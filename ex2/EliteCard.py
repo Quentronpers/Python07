@@ -6,7 +6,7 @@
 #  By: qdecross <qdecross@student.42.fr>         +#+  +:+       +#+         #
 #                                              +#+#+#+#+#+   +#+            #
 #  Created: 2026/02/09 15:28:15 by qdecross        #+#    #+#               #
-#  Updated: 2026/02/11 11:45:53 by qdecross        ###   ########.fr        #
+#  Updated: 2026/02/12 09:58:01 by qdecross        ###   ########.fr        #
 #                                                                           #
 # ************************************************************************* #
 
@@ -18,24 +18,27 @@ import random
 
 
 class EliteCard (Card, Combatable, Magical):
-    """EliteCard class representing elite cards in DataDeck.
-    Inherits from the base Card class and implements both Combatable and
-    Magical interfaces to provide enhanced capabilities.
+    """Elite card combining combat and magic capabilities.
+
+    Args:
+        None: class represents an elite card type
     """
     def __init__(self, name: str, cost: int, rarity: str,
                  attack: int, health: int, mana: int,
                  spells: Optional[Dict[str, int]] = None) -> None:
-        """Initialize an EliteCard instance.
+        """Initialize an EliteCard with combat and magic stats.
+
         Args:
             name (str): Name of the elite card
             cost (int): Mana cost to play the card
             rarity (str): Rarity level of the card
             attack (int): Attack value of the elite card
             health (int): Health value of the elite card
-            mana (str): Type of mana required to play the card
-            defense (int): Defense value of the elite card
-            spells (Optional[Dict[str, int]]): Dictionary of spells known by
-            the elite card with their mana costs
+            mana (int): Starting mana pool for the card
+            spells (Optional[Dict[str,int]]): Known spells and costs
+
+        Returns:
+            None: instance is initialized
         """
         super().__init__(name, cost, rarity)
 
@@ -49,11 +52,13 @@ class EliteCard (Card, Combatable, Magical):
         self.known_spells = spells if spells else {"Fireball": 4, "Heal": 2}
 
     def play(self, game_state: Dict) -> Dict:
-        """Play the elite card and update the game state.
-          Args:
-              game_state (Dict): Current state of the game
-          Returns:
-              Dict: Updated state of the game after playing the card
+        """Play this elite card and return the play result.
+
+        Args:
+            game_state (Dict): Current state of the game
+
+        Returns:
+            Dict: State update or effect caused by playing the card
         """
         return {
             "card_played": self.name,
@@ -62,11 +67,13 @@ class EliteCard (Card, Combatable, Magical):
         }
 
     def attack(self, target) -> Dict:
-        """Attack a target with this elite card.
+        """Perform a melee attack against a target.
+
         Args:
-            target: The target to attack (could be another card or player)
+            target: The target to attack (card or player)
+
         Returns:
-            Dict: Result of the attack action
+            Dict: Attack result including damage and attacker info
         """
         target_name = target if isinstance(target, str) else str(target)
         return {
@@ -77,11 +84,13 @@ class EliteCard (Card, Combatable, Magical):
         }
 
     def defend(self, incoming_damage: int) -> Dict:
-        """Defend against an incoming attack and update health accordingly.
+        """Defend against incoming damage and update health.
+
         Args:
-            incoming_damage (int): The amount of damage incoming
+            incoming_damage (int): Incoming damage amount
+
         Returns:
-            Dict: Result of the defense action
+            Dict: Defense outcome with damage blocked and taken
         """
         block_roll = random.randint(0, 5)
 
@@ -98,9 +107,13 @@ class EliteCard (Card, Combatable, Magical):
         }
 
     def get_combat_stats(self) -> Dict:
-        """Get the current combat statistics of the elite card.
+        """Return combat statistics for this elite card.
+
+        Args:
+            None: no arguments
+
         Returns:
-            Dict: Current combat statistics including attack and health
+            Dict: Combat stats such as attack and current health
         """
         return {
             "attack": self.attack_power,
@@ -108,12 +121,14 @@ class EliteCard (Card, Combatable, Magical):
         }
 
     def cast_spell(self, spell_name: str, targets: List) -> Dict:
-        """Cast a spell with the elite card.
+        """Cast a named spell if sufficient mana is available.
+
         Args:
-            spell_name (str): Name of the spell to cast
-            targets (List): List of targets for the spell
+            spell_name (str): Spell name to cast
+            targets (List): Targets for the spell
+
         Returns:
-            Dict: Result of the spell casting action
+            Dict: Result of the cast including mana used
         """
         spell_cost = self.known_spells.get(spell_name, 999)
 
@@ -130,11 +145,13 @@ class EliteCard (Card, Combatable, Magical):
                 }
 
     def channel_mana(self, amount: int) -> Dict:
-        """Channel mana to restore the elite card's mana pool.
+        """Restore mana to this elite card's pool.
+
         Args:
-            amount (int): The amount of mana to channel
+            amount (int): Amount of mana to restore
+
         Returns:
-            Dict: Result of the mana channeling action
+            Dict: Result of mana channeling and new total mana
         """
         self.mana += amount
         return {
@@ -143,9 +160,13 @@ class EliteCard (Card, Combatable, Magical):
         }
 
     def get_magic_stats(self) -> Dict:
-        """Get the current magical statistics of the elite card.
+        """Return magical statistics for this elite card.
+
+        Args:
+            None: no arguments
+
         Returns:
-            Dict: Current magical statistics including mana and known spells
+            Dict: Magical stats such as current and max mana
         """
         return {
             "mana": self.mana,

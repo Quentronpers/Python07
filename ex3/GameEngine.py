@@ -6,7 +6,7 @@
 #  By: qdecross <qdecross@student.42.fr>         +#+  +:+       +#+         #
 #                                              +#+#+#+#+#+   +#+            #
 #  Created: 2026/02/09 15:29:22 by qdecross        #+#    #+#               #
-#  Updated: 2026/02/11 16:09:08 by qdecross        ###   ########.fr        #
+#  Updated: 2026/02/12 09:55:29 by qdecross        ###   ########.fr        #
 #                                                                           #
 # ************************************************************************* #
 
@@ -29,8 +29,15 @@ class GameEngine:
 
     def configure_engine(self, factory: CardFactory,
                          strategy: GameStrategy) -> None:
-        """Configures the game engine with a card factory
-        and a game strategy."""
+        """Configure engine with a factory and a strategy.
+
+        Args:
+            factory (CardFactory): generator for cards and decks
+            strategy (GameStrategy): controller for turn logic
+
+        Returns:
+            None: configures engine and resets internal state
+        """
         self.factory = factory
         self.strategy = strategy
         self.hand = []
@@ -40,8 +47,14 @@ class GameEngine:
         self.total_cards_generated = 0
 
     def simulate_turn(self) -> Dict:
-        """Simulates a turn by executing the current strategy
-        and returns the turn summary."""
+        """Simulate one turn using the configured strategy.
+
+        Args:
+            None: uses engine's configured factory and strategy
+
+        Returns:
+            Dict: result summary for the turn (damage, cards played)
+        """
         if not self.factory or not self.strategy:
             raise RuntimeError("Engine not configured.\
                                Call configure_engine first.")
@@ -64,8 +77,14 @@ class GameEngine:
         return turn_result
 
     def get_engine_status(self) -> Dict:
-        """Returns the current status of the engine, including hand
-        and battlefield details."""
+        """Return the current engine status.
+
+        Args:
+            None: no arguments
+
+        Returns:
+            Dict: status including turns, strategy, damage, cards created
+        """
         return {
             "turns_simulated": self.turn_count,
             "strategy_used":

@@ -6,7 +6,7 @@
 #  By: qdecross <qdecross@student.42.fr>         +#+  +:+       +#+         #
 #                                              +#+#+#+#+#+   +#+            #
 #  Created: 2026/02/09 15:27:26 by qdecross        #+#    #+#               #
-#  Updated: 2026/02/11 10:09:20 by qdecross        ###   ########.fr        #
+#  Updated: 2026/02/12 09:59:45 by qdecross        ###   ########.fr        #
 #                                                                           #
 # ************************************************************************* #
 
@@ -19,17 +19,30 @@ import random
 
 
 class Deck():
-    """Deck class representing a collection of cards in DataDeck.
-    Manages card storage, shuffling, drawing, and deck statistics.
+    """Collection managing cards: add, remove, shuffle, draw, stats.
+
+    Args:
+        None: represents a player's or pool's deck
     """
     def __init__(self) -> None:
+        """Initialize an empty deck.
+
+        Args:
+            None: no arguments
+
+        Returns:
+            None: deck is initialized with empty card list
+        """
         self.cards: List[Card] = []
 
     def add_card(self, card: Card) -> None:
-        """Add a card to the deck.
+        """Add a card to the deck after type checking.
 
         Args:
-            card (Card): The card to be added to the deck
+            card (Card): The card to add to the deck
+
+        Returns:
+            None
         """
         if isinstance(card, Card):
             self.cards.append(card)
@@ -38,12 +51,13 @@ class Deck():
                             " can be added to the deck")
 
     def remove_card(self, card_name: str) -> bool:
-        """Remove a card from the deck by name.
+        """Remove a card from the deck by its name.
 
         Args:
-            card_name (str): The name of the card to be removed
+            card_name (str): The name of the card to remove
+
         Returns:
-            bool: True if the card was removed, False if not found
+            bool: True if removed, False if not found
         """
         for card in self.cards:
             if card.name == card_name:
@@ -52,32 +66,40 @@ class Deck():
         return False
 
     def shuffle(self) -> None:
-        """Shuffle the deck of cards to randomize their order.
+        """Shuffle the deck to randomize card order.
+
+        Args:
+            None: no arguments
+
+        Returns:
+            None: deck order is randomized in-place
         """
         random.shuffle(self.cards)
 
     def draw_card(self) -> Card:
-        """Draw a card from the top of the deck.
+        """Draw and return the top card of the deck.
+
+        Args:
+            None: no arguments
 
         Returns:
-            Card: The card drawn from the deck
+            Card: the drawn card
+
+        Raises:
+            IndexError: if the deck is empty
         """
         if not self.cards:
             raise IndexError("Cannot draw from an empty deck")
         return self.cards.pop(0)
 
     def get_deck_stats(self) -> Dict:
-        """Get statistics about the deck, such as card counts and types.
+        """Return aggregated statistics about the deck.
+
+        Args:
+            None: no arguments
 
         Returns:
-            Dict: A dictionary containing deck statistics
-            {
-                'total_cards': int,
-                'creatures': int,
-                'spells': int,
-                'artifacts': int,
-                'avg_cost': int
-            }
+            Dict: counts and average cost for cards in the deck
         """
         stats: Dict[str, int | float] = {
             'total_cards': len(self.cards),

@@ -6,7 +6,7 @@
 #  By: qdecross <qdecross@student.42.fr>         +#+  +:+       +#+         #
 #                                              +#+#+#+#+#+   +#+            #
 #  Created: 2026/02/09 15:29:12 by qdecross        #+#    #+#               #
-#  Updated: 2026/02/11 15:41:26 by qdecross        ###   ########.fr        #
+#  Updated: 2026/02/12 09:55:29 by qdecross        ###   ########.fr        #
 #                                                                           #
 # ************************************************************************* #
 
@@ -22,6 +22,14 @@ import random
 class FantasyCardFactory(CardFactory):
 
     def __init__(self):
+        """Initialize the factory with pools of card data.
+
+        Args:
+            None: no arguments
+
+        Returns:
+            None: prepares internal data for creatures, spells, artifacts
+        """
 
         self._creature_data_base = [
             # --- IMPERIUM ---
@@ -310,9 +318,16 @@ class FantasyCardFactory(CardFactory):
              "durability": 4, "effect": "Permanent: +3 Attack"},
         ]
 
-    def create_creature(self, name_or_power: str | int | None = None) -> Card:
-        """Creates a creature card with the given name or power. If no name or
-        power is provided, defaults are used.
+    def create_creature(self, name_or_power: str | int | None = None) \
+            -> Card:
+        """Create a CreatureCard by name, by attack value, or random.
+
+        Args:
+            name_or_power (str|int|None): name to lookup, attack value to
+                match, or None for random selection
+
+        Returns:
+            Card: a CreatureCard instance
         """
         stats = {}
 
@@ -347,8 +362,15 @@ class FantasyCardFactory(CardFactory):
         return CreatureCard(**stats)
 
     def create_spell(self, name_or_power: str | int | None = None) -> Card:
-        """Creates a spell card with the given name or power.
-        If no name or power is provided, defaults are used."""
+        """Create a SpellCard by name, by cost, or at random.
+
+        Args:
+            name_or_power (str|int|None): name to lookup, cost to match, or
+                None for random selection
+
+        Returns:
+            Card: a SpellCard instance
+        """
         stats = {}
 
         if isinstance(name_or_power, str):
@@ -378,9 +400,16 @@ class FantasyCardFactory(CardFactory):
 
         return SpellCard(**stats)
 
-    def create_artifact(self, name_or_power: str | int | None = None) -> Card:
-        """Creates an artifact card with the given name or power.
-        If no name or power is provided, defaults are used."""
+    def create_artifact(self, name_or_power: str | int | None = None) \
+            -> Card:
+        """Create an ArtifactCard by name, cost, or randomly.
+
+        Args:
+            name_or_power (str|int|None): name or cost or None for random
+
+        Returns:
+            Card: an ArtifactCard instance
+        """
         stats = {}
 
         if isinstance(name_or_power, str):
@@ -414,9 +443,14 @@ class FantasyCardFactory(CardFactory):
         return ArtifactCard(**stats)
 
     def create_themed_deck(self, size: int) -> Dict:
-        """Creates a themed deck of the specified size. The deck will contain
-        a mix of creature, spell, and artifact cards that fit a specific theme
-        (e.g., "Imperium", "Chaos", "Xenos")."""
+        """Create a themed deck with creatures, spells, artifacts.
+
+        Args:
+            size (int): number of cards to generate for the deck
+
+        Returns:
+            Dict: mapping keys 'creatures','spells','artifacts' to lists
+        """
         themes = ["Imperium", "Chaos", "Xenos"]
         selected_theme = random.choice(themes)
 
@@ -570,14 +604,28 @@ class FantasyCardFactory(CardFactory):
         return deck
 
     def get_supported_types(self) -> Dict:
-        """Returns a dictionary of supported card types and
-        their corresponding classes."""
+        """Return supported card types and their names.
+
+        Args:
+            None: no arguments
+
+        Returns:
+            Dict: mapping of type to available names
+        """
         return {
             "creature": [c["name"] for c in self._creature_data_base],
             "spell": [s["name"] for s in self._spell_data_base],
-            "artifact": [a["name"] for a in self._artifact_data_base]
+            "artifact":
+            [a["name"] for a in self._artifact_data_base]
         }
 
     def get_factory_name(self) -> str:
-        """return the name of the strategy"""
+        """Return the factory implementation name.
+
+        Args:
+            None: no arguments
+
+        Returns:
+            str: factory name
+        """
         return "FantasyCardFactory"

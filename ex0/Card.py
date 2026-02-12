@@ -6,7 +6,7 @@
 #  By: qdecross <qdecross@student.42.fr>         +#+  +:+       +#+         #
 #                                              +#+#+#+#+#+   +#+            #
 #  Created: 2026/02/09 15:26:38 by qdecross        #+#    #+#               #
-#  Updated: 2026/02/11 15:41:26 by qdecross        ###   ########.fr        #
+#  Updated: 2026/02/12 09:59:45 by qdecross        ###   ########.fr        #
 #                                                                           #
 # ************************************************************************* #
 
@@ -23,16 +23,21 @@ class Rarity(Enum):
 
 
 class Card(ABC):
-    """Base class for all card types in DataDeck.
-    Defines common attributes and methods.
+    """Base class for all cards; holds common attributes.
+
+    Args:
+        None: this is an abstract base class
     """
     def __init__(self, name: str, cost: int, rarity: str) -> None:
-        """init method for Card class.
+        """Initialize card with name, cost and rarity.
 
         Args:
             name (str): Name of the card
             cost (int): Cost of the card
             rarity (str): Rarity of the card
+
+        Returns:
+            None: instance is initialized
         """
         self.name = name
         self.cost = cost
@@ -44,21 +49,24 @@ class Card(ABC):
 
     @abstractmethod
     def play(self, game_state: Dict) -> Dict:
-        """Play the card and update the game state.
+        """Play the card and apply its effect to game_state.
 
         Args:
             game_state (Dict): Current state of the game
 
         Returns:
-            Dict: Updated state of the game
+            Dict: Updated state or effect produced by playing the card
         """
         pass
 
     def get_card_info(self) -> Dict:
-        """Get information about the card.
+        """Return basic information about the card.
+
+        Args:
+            None: no arguments
 
         Returns:
-            Dict: Information about the card
+            Dict: Mapping with 'name', 'cost' and 'rarity'
         """
         return {'name': self.name,
                 'cost': self.cost,
@@ -66,12 +74,12 @@ class Card(ABC):
                 }
 
     def is_playable(self, available_mana: int) -> bool:
-        """Check if the card can be played with the available mana.
+        """Check if the card can be played with given mana.
 
         Args:
-            available_mana (int): Amount of mana available to play the card
+            available_mana (int): Amount of mana available to play card
 
         Returns:
-            bool: True if the card can be played, False otherwise
+            bool: True if playable, False otherwise
         """
         return available_mana >= self.cost

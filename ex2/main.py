@@ -6,7 +6,7 @@
 #  By: qdecross <qdecross@student.42.fr>         +#+  +:+       +#+         #
 #                                              +#+#+#+#+#+   +#+            #
 #  Created: 2026/02/09 15:26:10 by qdecross        #+#    #+#               #
-#  Updated: 2026/02/11 11:33:34 by qdecross        ###   ########.fr        #
+#  Updated: 2026/02/12 09:42:54 by qdecross        ###   ########.fr        #
 #                                                                           #
 # ************************************************************************* #
 
@@ -37,14 +37,23 @@ def main():
 
     print("EliteCard capabilities:")
 
-    print(f"Card: {[Card.play.__name__, Card.get_card_info.__name__,
-                    Card.is_playable.__name__]}")
-    print(f"Combatable: {[Combatable.attack.__name__,
-                          Combatable.defend.__name__,
-                          Combatable.get_combat_stats.__name__]}")
-    print(f"Magical: {[Magical.cast_spell.__name__,
-                       Magical.channel_mana.__name__,
-                       Magical.get_magic_stats.__name__]}")
+    card = [Card.play.__name__,
+            Card.get_card_info.__name__,
+            Card.is_playable.__name__]
+
+    print(f"Card: {card}")
+
+    combatable = [Combatable.attack.__name__,
+                  Combatable.defend.__name__,
+                  Combatable.get_combat_stats.__name__]
+
+    print(f"Combatable: {combatable}")
+
+    magical = [Magical.cast_spell.__name__,
+               Magical.channel_mana.__name__,
+               Magical.get_magic_stats.__name__]
+
+    print(f"Magical: {magical}")
 
     print(f"\nPlaying {primarch.name} (Elite Card):\n")
 

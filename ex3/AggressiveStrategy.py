@@ -6,7 +6,7 @@
 #  By: qdecross <qdecross@student.42.fr>         +#+  +:+       +#+         #
 #                                              +#+#+#+#+#+   +#+            #
 #  Created: 2026/02/09 15:29:02 by qdecross        #+#    #+#               #
-#  Updated: 2026/02/11 15:57:18 by qdecross        ###   ########.fr        #
+#  Updated: 2026/02/12 09:55:29 by qdecross        ###   ########.fr        #
 #                                                                           #
 # ************************************************************************* #
 
@@ -20,11 +20,20 @@ from ex1.ArtifactCard import ArtifactCard
 
 class AggressiveStrategy(GameStrategy):
 
-    def execute_turn(self, hand: List[Card], battlefield: List[Card]) -> Dict:
-        """Execute an aggressive turn by prioritizing attacking the opponent
-        player and then their creatures.
-        1. Attack the opponent player with all available creatures.
-        2. Plays cards from hand (max mana usage)
+    def execute_turn(self, hand: List[Card], battlefield: List[Card]) \
+            -> Dict:
+        """Perform an aggressive turn: play then attack.
+
+        Plays cards up to available mana, summons creatures and artifacts,
+        then attacks the enemy player with available creatures.
+
+        Args:
+            hand (List[Card]): current hand of cards
+            battlefield (List[Card]): current battlefield cards
+
+        Returns:
+            Dict: stats (cards_played, mana_used, damage_dealt,
+                targets_attacked)
         """
         mana_available = 10  # Assuming max mana is 10 for simplicity
 
@@ -74,11 +83,25 @@ class AggressiveStrategy(GameStrategy):
         return stats
 
     def get_strategy_name(self) -> str:
-        """return the name of the strategy"""
+        """Return the name of the strategy.
+
+        Args:
+            None: no arguments
+
+        Returns:
+            str: strategy identifier
+        """
         return "AggressiveStrategy"
 
-    def prioritize_targets(self, available_targets: List[Card]) -> List[Card]:
-        """Sort targets by priority: Player > Creatures
+    def prioritize_targets(self, available_targets: List[Card]) \
+            -> List[Card]:
+        """Sort targets by priority: player before creatures.
+
+        Args:
+            available_targets (List[Card]): list of possible targets
+
+        Returns:
+            List[Card]: targets sorted with players first
         """
         return sorted(available_targets, key=lambda t:
                       0 if "Player" in str(t) else 1)

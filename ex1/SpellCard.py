@@ -6,7 +6,7 @@
 #  By: qdecross <qdecross@student.42.fr>         +#+  +:+       +#+         #
 #                                              +#+#+#+#+#+   +#+            #
 #  Created: 2026/02/09 15:27:06 by qdecross        #+#    #+#               #
-#  Updated: 2026/02/11 09:32:00 by qdecross        ###   ########.fr        #
+#  Updated: 2026/02/12 09:59:45 by qdecross        ###   ########.fr        #
 #                                                                           #
 # ************************************************************************* #
 
@@ -23,19 +23,25 @@ class EffectType(Enum):
 
 
 class SpellCard(Card):
-    """SpellCard class representing spell cards in DataDeck.
-    Inherits from the base Card class and implements specific
-    behavior for spell cards.
+    """Spell card with a defined effect type (damage/heal/buff/debuff).
+
+    Args:
+        None: subclass of Card representing spells
     """
     def __init__(self, name: str, cost: int, rarity: str, effect_type: str):
-        """Initialize a SpellCard instance.
+        """Initialize a SpellCard and validate its effect type.
 
         Args:
             name (str): Name of the spell card
             cost (int): Mana cost to play the card
             rarity (str): Rarity level of the card
-            effect_type (str): Type of effect the spell has
-                                (e.g., "Damage", "Heal", "Buff")
+            effect_type (str): Type of the effect (e.g. "damage")
+
+        Raises:
+            ValueError: If effect_type is invalid
+
+        Returns:
+            None: instance is initialized
         """
         super().__init__(name, cost, rarity)
         valid_effecttype = [r.value for r in EffectType]
@@ -45,13 +51,13 @@ class SpellCard(Card):
         self.effect_type = effect_type
 
     def play(self, game_state: Dict) -> Dict:
-        """Play the spell card and update the game state.
+        """Play the spell and return its declared effect.
 
         Args:
             game_state (Dict): Current state of the game
 
         Returns:
-            Dict: Updated state of the game after playing the card
+            Dict: Effect descriptor and mana used for the spell
         """
         return_str = ""
         if self.effect_type == "damage":
@@ -68,14 +74,13 @@ class SpellCard(Card):
         }
 
     def resolve_effect(self, targets: List) -> Dict:
-        """Resolve the spell's effect on the given targets and
-        update the game state.
+        """Resolve the spell's effect on supplied targets.
 
         Args:
             targets (List): List of targets affected by the spell
 
         Returns:
-            Dict: Updated state of the game after resolving the effect
+            Dict: Result including spell name, targets and effect type
         """
         target_names = [str(target) for target in targets]
         return {

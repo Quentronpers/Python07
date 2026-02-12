@@ -6,7 +6,7 @@
 #  By: qdecross <qdecross@student.42.fr>         +#+  +:+       +#+         #
 #                                              +#+#+#+#+#+   +#+            #
 #  Created: 2026/02/09 15:28:03 by qdecross        #+#    #+#               #
-#  Updated: 2026/02/11 10:20:14 by qdecross        ###   ########.fr        #
+#  Updated: 2026/02/12 09:58:01 by qdecross        ###   ########.fr        #
 #                                                                           #
 # ************************************************************************* #
 
@@ -15,34 +15,44 @@ from typing import Dict, List
 
 
 class Magical(ABC):
-    """Magical interface for cards that can perform magical actions.
-    Defines methods for casting spells and channeling mana.
+    """Interface for cards that can perform magical actions.
+
+    Args:
+        None: this is an interface
     """
     @abstractmethod
     def cast_spell(self, spell_name: str, targets: List) -> Dict:
-        """Generate the effect of casting a spell on given targets.
+        """Cast a named spell against the provided targets.
+
         Args:
-            spell_name (str): The name of the spell being cast
-            targets (List): A list of targets affected by the spell
+            spell_name (str): Name of the spell to cast
+            targets (List): Targets affected by the spell
+
         Returns:
-            Dict: A dictionary containing the result of the spell cast
+            Dict: Result of the spell cast
         """
         pass
 
     @abstractmethod
     def channel_mana(self, amount: int) -> Dict:
-        """Channel a certain amount of mana and return the result.
+        """Channel a specified amount of mana.
+
         Args:
-            amount (int): The amount of mana to channel
+            amount (int): Amount of mana to channel
+
         Returns:
-            Dict: A dictionary containing the result of the mana channeling
+            Dict: Result of the mana channeling action
         """
         pass
 
     @abstractmethod
     def get_magic_stats(self) -> Dict:
-        """Retrieve the magical statistics of the entity.
+        """Return the magical statistics of the entity.
+
+        Args:
+            None: no arguments
+
         Returns:
-            Dict: A dictionary containing the magical statistics
+            Dict: Magical statistics (e.g. mana, spells)
         """
         pass

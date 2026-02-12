@@ -6,7 +6,7 @@
 #  By: qdecross <qdecross@student.42.fr>         +#+  +:+       +#+         #
 #                                              +#+#+#+#+#+   +#+            #
 #  Created: 2026/02/09 15:27:55 by qdecross        #+#    #+#               #
-#  Updated: 2026/02/11 10:17:33 by qdecross        ###   ########.fr        #
+#  Updated: 2026/02/12 09:58:01 by qdecross        ###   ########.fr        #
 #                                                                           #
 # ************************************************************************* #
 
@@ -15,33 +15,43 @@ from typing import Dict
 
 
 class Combatable(ABC):
-    """Combatable interface for cards that can engage in combat.
-    Defines methods for attacking and retrieving combat statistics.
+    """Interface for cards able to engage in combat.
+
+    Args:
+        None: this is an interface
     """
     @abstractmethod
     def attack(self, target) -> Dict:
-        """Attack a target and return the result of the attack.
+        """Attack a given target and return the result.
+
         Args:
             target: The target being attacked
+
         Returns:
-            Dict: A dictionary containing the result of the attack
+            Dict: Result of the attack action
         """
         pass
 
     @abstractmethod
     def defend(self, incoming_damage: int) -> Dict:
-        """Defend against an incoming attack and return the result.
+        """Handle incoming damage and return defense result.
+
         Args:
             incoming_damage (int): The amount of damage incoming
+
         Returns:
-            Dict: A dictionary containing the result of the defense
+            Dict: Result of the defense action
         """
         pass
 
     @abstractmethod
     def get_combat_stats(self) -> Dict:
-        """Retrieve the combat statistics of the entity.
+        """Retrieve combat statistics for the entity.
+
+        Args:
+            None: no arguments
+
         Returns:
-            Dict: A dictionary containing the combat statistics
+            Dict: Combat statistics (e.g. attack, health)
         """
         pass
