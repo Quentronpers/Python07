@@ -6,7 +6,7 @@
 #  By: qdecross <qdecross@student.42.fr>         +#+  +:+       +#+         #
 #                                              +#+#+#+#+#+   +#+            #
 #  Created: 2026/02/09 15:26:10 by qdecross        #+#    #+#               #
-#  Updated: 2026/02/12 09:42:54 by qdecross        ###   ########.fr        #
+#  Updated: 2026/03/10 08:39:49 by qdecross        ###   ########.fr        #
 #                                                                           #
 # ************************************************************************* #
 
@@ -66,7 +66,7 @@ def main():
 
     print("\nMagic phase:")
 
-    spell_result = primarch.cast_spell("Smite", "Enemy")
+    spell_result = primarch.cast_spell("Smite", ["Enemy"])
     print(f"Spell cast: {spell_result}")
 
     channel_result = primarch.channel_mana(random.randint(1, 5))
