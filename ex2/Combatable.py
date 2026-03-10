@@ -6,12 +6,12 @@
 #  By: qdecross <qdecross@student.42.fr>         +#+  +:+       +#+         #
 #                                              +#+#+#+#+#+   +#+            #
 #  Created: 2026/02/09 15:27:55 by qdecross        #+#    #+#               #
-#  Updated: 2026/02/12 09:58:01 by qdecross        ###   ########.fr        #
+#  Updated: 2026/03/10 08:08:00 by qdecross        ###   ########.fr        #
 #                                                                           #
 # ************************************************************************* #
 
 from abc import ABC, abstractmethod
-from typing import Dict
+from typing import Dict, Any
 
 
 class Combatable(ABC):
@@ -21,7 +21,7 @@ class Combatable(ABC):
         None: this is an interface
     """
     @abstractmethod
-    def attack(self, target) -> Dict:
+    def attack(self, target: Any) -> Dict:
         """Attack a given target and return the result.
 
         Args:

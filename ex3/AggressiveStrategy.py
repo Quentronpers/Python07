@@ -6,11 +6,11 @@
 #  By: qdecross <qdecross@student.42.fr>         +#+  +:+       +#+         #
 #                                              +#+#+#+#+#+   +#+            #
 #  Created: 2026/02/09 15:29:02 by qdecross        #+#    #+#               #
-#  Updated: 2026/02/12 09:55:29 by qdecross        ###   ########.fr        #
+#  Updated: 2026/03/10 08:10:53 by qdecross        ###   ########.fr        #
 #                                                                           #
 # ************************************************************************* #
 
-from typing import List, Dict
+from typing import List, Dict, Any
 from ex0.Card import Card
 from ex3.GameStrategy import GameStrategy
 from ex0.CreatureCard import CreatureCard
@@ -37,7 +37,7 @@ class AggressiveStrategy(GameStrategy):
         """
         mana_available = 10  # Assuming max mana is 10 for simplicity
 
-        stats = {
+        stats: Dict[str, Any] = {
             "cards_played": [],
             "mana_used": 0,
             "targets_attacked": [],

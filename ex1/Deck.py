@@ -6,7 +6,7 @@
 #  By: qdecross <qdecross@student.42.fr>         +#+  +:+       +#+         #
 #                                              +#+#+#+#+#+   +#+            #
 #  Created: 2026/02/09 15:27:26 by qdecross        #+#    #+#               #
-#  Updated: 2026/02/12 09:59:45 by qdecross        ###   ########.fr        #
+#  Updated: 2026/03/10 08:07:49 by qdecross        ###   ########.fr        #
 #                                                                           #
 # ************************************************************************* #
 
@@ -14,7 +14,7 @@ from ex0.Card import Card
 from ex1.SpellCard import SpellCard
 from ex1.ArtifactCard import ArtifactCard
 from ex0.CreatureCard import CreatureCard
-from typing import Dict, List
+from typing import Dict, List, Union
 import random
 
 
@@ -101,7 +101,7 @@ class Deck():
         Returns:
             Dict: counts and average cost for cards in the deck
         """
-        stats: Dict[str, int | float] = {
+        stats: Dict[str, Union[int, float]] = {
             'total_cards': len(self.cards),
             'creatures': 0,
             'spells': 0,

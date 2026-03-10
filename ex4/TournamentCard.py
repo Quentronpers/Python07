@@ -6,14 +6,14 @@
 #  By: qdecross <qdecross@student.42.fr>         +#+  +:+       +#+         #
 #                                              +#+#+#+#+#+   +#+            #
 #  Created: 2026/02/09 15:30:08 by qdecross        #+#    #+#               #
-#  Updated: 2026/02/12 09:51:24 by qdecross        ###   ########.fr        #
+#  Updated: 2026/03/10 08:08:17 by qdecross        ###   ########.fr        #
 #                                                                           #
 # ************************************************************************* #
 
 from ex0.Card import Card
 from ex2.Combatable import Combatable
 from ex4.Rankable import Rankable
-from typing import Dict
+from typing import Dict, Any
 
 
 class TournamentCard(Card, Combatable, Rankable):
@@ -116,7 +116,7 @@ class TournamentCard(Card, Combatable, Rankable):
             "info": f"Entering arena with Rating {self.calculate_rating()}"
         }
 
-    def attack(self, target) -> Dict:
+    def attack(self, target: Any) -> Dict:
         """Return an attack descriptor against the given target.
 
         The attack descriptor includes attacker name,

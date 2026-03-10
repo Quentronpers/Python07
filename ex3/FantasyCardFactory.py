@@ -6,7 +6,7 @@
 #  By: qdecross <qdecross@student.42.fr>         +#+  +:+       +#+         #
 #                                              +#+#+#+#+#+   +#+            #
 #  Created: 2026/02/09 15:29:12 by qdecross        #+#    #+#               #
-#  Updated: 2026/02/12 09:55:29 by qdecross        ###   ########.fr        #
+#  Updated: 2026/03/10 08:11:23 by qdecross        ###   ########.fr        #
 #                                                                           #
 # ************************************************************************* #
 
@@ -15,7 +15,7 @@ from ex0.CreatureCard import CreatureCard
 from ex1.SpellCard import SpellCard
 from ex1.ArtifactCard import ArtifactCard
 from ex0.Card import Card
-from typing import Dict
+from typing import Dict, List
 import random
 
 
@@ -454,7 +454,9 @@ class FantasyCardFactory(CardFactory):
         themes = ["Imperium", "Chaos", "Xenos"]
         selected_theme = random.choice(themes)
 
-        deck = {"creatures": [], "spells": [], "artifacts": []}
+        deck: Dict[str, List[Card]] = {"creatures": [],
+                                       "spells": [],
+                                       "artifacts": []}
 
         for _ in range(size):
             if selected_theme == "Imperium":

@@ -6,7 +6,7 @@
 #  By: qdecross <qdecross@student.42.fr>         +#+  +:+       +#+         #
 #                                              +#+#+#+#+#+   +#+            #
 #  Created: 2026/02/09 15:26:10 by qdecross        #+#    #+#               #
-#  Updated: 2026/02/11 15:41:26 by qdecross        ###   ########.fr        #
+#  Updated: 2026/03/10 08:07:37 by qdecross        ###   ########.fr        #
 #                                                                           #
 # ************************************************************************* #
 
@@ -23,32 +23,28 @@ def main() -> None:
         deck = Deck()
         print("Building deck with different card types...")
 
-        primarch_data = {
-            "name": "Roboute Guilliman",
-            "cost": 9,
-            "rarity": "Legendary",
-            "attack": 10,
-            "health": 10
-        }
+        primarch = CreatureCard(
+            name="Roboute Guilliman",
+            cost=9,
+            rarity="Legendary",
+            attack=10,
+            health=10
+        )
 
-        spell_data = {
-            "name": "Smite",
-            "cost": 2,
-            "rarity": "Common",
-            "effect_type": "damage"
-        }
+        smite = SpellCard(
+            name="Smite",
+            cost=2,
+            rarity="Common",
+            effect_type="damage"
+        )
 
-        artifact_data = {
-            "name": "Thunder Hammer",
-            "cost": 4,
-            "rarity": "Rare",
-            "durability": 3,
-            "effect": "Permanent: +4 attack to equipped creature"
-        }
-
-        primarch = CreatureCard(**primarch_data)
-        smite = SpellCard(**spell_data)
-        hammer = ArtifactCard(**artifact_data)
+        hammer = ArtifactCard(
+            name="Thunder Hammer",
+            cost=4,
+            rarity="Rare",
+            durability=3,
+            effect="Permanent: +4 attack to equipped creature"
+        )
 
         deck.add_card(primarch)
         deck.add_card(smite)

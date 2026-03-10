@@ -6,17 +6,17 @@
 #  By: qdecross <qdecross@student.42.fr>         +#+  +:+       +#+         #
 #                                              +#+#+#+#+#+   +#+            #
 #  Created: 2026/02/09 15:30:17 by qdecross        #+#    #+#               #
-#  Updated: 2026/02/12 09:51:54 by qdecross        ###   ########.fr        #
+#  Updated: 2026/03/10 08:13:51 by qdecross        ###   ########.fr        #
 #                                                                           #
 # ************************************************************************* #
 
 from ex4.TournamentCard import TournamentCard
-from typing import Dict, List
+from typing import Dict, List, Any
 
 
 class TournamentPlatform():
 
-    def __init__(self):
+    def __init__(self) -> None:
         """Initialize the tournament platform storage and counters.
 
         Sets up an internal registry for cards, a match counter and
@@ -30,7 +30,7 @@ class TournamentPlatform():
         """
         self.registry: Dict[str, TournamentCard] = {}
         self.matches_played = 0
-        self._counters = {}
+        self._counters: Dict[str, int] = {}
 
     def register_card(self, card: TournamentCard) -> str:
         """Register a TournamentCard and return a unique identifier.
@@ -51,7 +51,7 @@ class TournamentPlatform():
         self.registry[unique_id] = card
         return unique_id
 
-    def create_match(self, card1_id: str, card2_id: str) -> Dict:
+    def create_match(self, card1_id: str, card2_id: str) -> Dict[str, Any]:
         """Simulate a single exchange between two registered
         cards and record result.
 
@@ -103,7 +103,7 @@ class TournamentPlatform():
             "loser_rating": loser.calculate_rating()
         }
 
-    def get_leaderboard(self) -> List:
+    def get_leaderboard(self) -> List[str]:
         """Return a list of formatted leaderboard lines sorted by rating.
 
         Produces human-readable lines showing position, card name and rating
@@ -129,7 +129,7 @@ class TournamentPlatform():
 
         return leaderboard
 
-    def generate_tournament_report(self) -> Dict:
+    def generate_tournament_report(self) -> Dict[str, Any]:
         """Generate aggregated statistics about the platform
         and registered cards.
 

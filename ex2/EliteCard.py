@@ -6,14 +6,14 @@
 #  By: qdecross <qdecross@student.42.fr>         +#+  +:+       +#+         #
 #                                              +#+#+#+#+#+   +#+            #
 #  Created: 2026/02/09 15:28:15 by qdecross        #+#    #+#               #
-#  Updated: 2026/02/12 09:58:01 by qdecross        ###   ########.fr        #
+#  Updated: 2026/03/10 08:08:11 by qdecross        ###   ########.fr        #
 #                                                                           #
 # ************************************************************************* #
 
 from ex0.Card import Card
 from ex2.Magical import Magical
 from ex2.Combatable import Combatable
-from typing import Dict, List, Optional
+from typing import Dict, List, Optional, Any
 import random
 
 
@@ -66,7 +66,7 @@ class EliteCard (Card, Combatable, Magical):
             "effect": f"{self.name} enters the battlefield ! tremble mortals !"
         }
 
-    def attack(self, target) -> Dict:
+    def attack(self, target: Any) -> Dict:
         """Perform a melee attack against a target.
 
         Args:

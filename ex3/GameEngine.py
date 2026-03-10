@@ -6,21 +6,21 @@
 #  By: qdecross <qdecross@student.42.fr>         +#+  +:+       +#+         #
 #                                              +#+#+#+#+#+   +#+            #
 #  Created: 2026/02/09 15:29:22 by qdecross        #+#    #+#               #
-#  Updated: 2026/02/12 09:55:29 by qdecross        ###   ########.fr        #
+#  Updated: 2026/03/10 08:12:55 by qdecross        ###   ########.fr        #
 #                                                                           #
 # ************************************************************************* #
 
 from ex3.CardFactory import CardFactory
 from ex3.GameStrategy import GameStrategy
-from typing import Dict, List
+from typing import Dict, List, Optional, Any
 from ex0.Card import Card
 
 
 class GameEngine:
 
-    def __init__(self):
-        self.factory = None
-        self.strategy = None
+    def __init__(self) -> None:
+        self.factory: Optional[CardFactory] = None
+        self.strategy: Optional[GameStrategy] = None
         self.hand: List[Card] = []
         self.battlefield: List[Card] = []
         self.turn_count = 0
@@ -46,7 +46,7 @@ class GameEngine:
         self.total_damage_dealt = 0
         self.total_cards_generated = 0
 
-    def simulate_turn(self) -> Dict:
+    def simulate_turn(self) -> Dict[str, Any]:
         """Simulate one turn using the configured strategy.
 
         Args:
@@ -76,7 +76,7 @@ class GameEngine:
 
         return turn_result
 
-    def get_engine_status(self) -> Dict:
+    def get_engine_status(self) -> Dict[str, Any]:
         """Return the current engine status.
 
         Args:
